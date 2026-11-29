@@ -20,6 +20,7 @@
     audio { margin-top: 14px; width: 100%; }
     #cue { padding: 12px; margin-top: 12px; border-radius: 8px; background: #e4ebf2; font-weight: 700; }
     #cue.press { color: #124225; background: #d5f3df; }
+    #keyProgress { margin: 8px 0; font-size: 20px; font-weight: 700; }
     @media (max-width: 500px) { .fields { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -35,12 +36,12 @@
     <div id="progress">Loading plan...</div>
     <div id="pin" class="pin">----</div>
     <div id="calibrationInstructions" hidden>
-      <p><strong>One press only.</strong> Wait for the green PRESS cue, press the displayed digit once,
-        then fully release it. Keep the cover open, the beep on, and the microphone fixed.
-        Do not press ENTER or any other keypad button.</p>
-      <div id="cue" role="status">READY</div>
-      <p class="muted">Each take stops automatically after 4 seconds. Listen for one complete press and release before saving.
-        If filming, include the trial number and key in view; avoid speaking during takes.</p>
+      <div id="keyProgress"></div>
+      <p><strong>1. Press Q</strong> to start. <strong>2. When green, tap this key ONCE and let go.</strong>
+        <strong>3. Wait for recording to stop, then press E to save.</strong></p>
+      <div id="cue" role="status">Press Q to start</div>
+      <p class="muted">Finish 20 takes for this key, then move to the next number. R retries a mistake.
+        Each take stops after 4 seconds. Do not press ENTER on the keypad.</p>
     </div>
     <div class="buttons">
       <button id="start" aria-keyshortcuts="q">Start recording (Q)</button>
@@ -95,13 +96,18 @@
         document.title = $('heading').textContent;
         $('calibrationInstructions').hidden = !calibration();
         if (calibration()) $('instructions').textContent =
-          'Q starts a take. Wait one second for PRESS, press and release the displayed key once, then keep still. ' +
-          'The take stops after 4 seconds. E saves; R retries the same trial. You can pause between blocks and resume later.';
+          'Keep the microphone and keypad fixed, the cover open, and the beep on. You can stop and resume later.';
       }
       trial = state.next;
       $('progress').textContent = `${state.completed} of ${state.total} recordings saved` +
-        (trial ? ` · ${trial.trial_id}` + (calibration() ? ` · block ${trial.block}/${state.total / 10}` : '') : ' · plan complete');
+        (trial ? ` · ${trial.trial_id}` : ' · plan complete');
       $('pin').textContent = trial ? (calibration() ? trial.digit : trial.pin) : 'Done';
+      if (calibration() && trial) {
+        const saved = state.saved_by_digit[trial.digit];
+        const total = state.planned_by_digit[trial.digit];
+        $('keyProgress').textContent = `Key ${trial.digit}: ${saved} of ${total} saved — next take ${saved + 1}`;
+      }
+      if (calibration() && !trial) $('keyProgress').textContent = 'All digits complete';
       $('start').disabled = !trial;
       if (!trial) status('All planned recordings are saved.');
     }
@@ -130,7 +136,7 @@
     }
 
     function discard() {
-      clearTimers(); takeMetadata = null; lockFields(false); cue('READY');
+      clearTimers(); takeMetadata = null; lockFields(false); cue('Press Q to start');
       wavBlob = null; chunks = [];
       if (playbackUrl) URL.revokeObjectURL(playbackUrl);
       playbackUrl = null; $('playback').hidden = true; $('playback').removeAttribute('src');
@@ -158,12 +164,11 @@
         connecting = false; recording = true;
         if (calibration()) {
           $('stop').disabled = true;
-          cue('WAIT'); status('Recording — keep still. Wait for the green PRESS cue.');
+          cue('GET READY…'); status('Wait for green.');
           timers.push(setTimeout(() => {
-            cue('PRESS ' + takeMetadata.label + ' ONCE', true);
-            status('Press ' + takeMetadata.label + ' once, then fully release.');
+            cue('TAP ' + takeMetadata.label + ' ONCE, THEN LET GO', true);
+            status('Recording stops automatically.');
           }, 1000));
-          timers.push(setTimeout(() => { cue('RELEASE — KEEP STILL'); }, 2500));
           timers.push(setTimeout(() => { $('stop').disabled = false; }, 3200));
           timers.push(setTimeout(() => { if (recording) $('stop').click(); }, 4000));
         } else {
@@ -173,7 +178,7 @@
         if (stream) stream.getTracks().forEach(track => track.stop());
         if (context) await context.close();
         stream = null; context = null; connecting = false; recording = false;
-        clearTimers(); takeMetadata = null; lockFields(false); cue('READY'); $('start').disabled = !trial;
+        clearTimers(); takeMetadata = null; lockFields(false); cue('Press Q to start'); $('start').disabled = !trial;
         const blocked = error.name === 'NotAllowedError' || /permission denied/i.test(error.message);
         status(blocked
           ? 'Microphone access was blocked. Open ' + location.origin + '/ directly in Chrome or Edge and allow microphone access for this site. If it still fails, check Windows Settings > Privacy & security > Microphone, then enable Microphone access and Let desktop apps access your microphone.'
@@ -193,8 +198,8 @@
       playbackUrl = URL.createObjectURL(wavBlob);
       $('playback').src = playbackUrl; $('playback').hidden = false;
       $('save').disabled = false; $('retry').disabled = false;
-      cue('REVIEW TAKE');
-      status(calibration() ? 'Take ready — check for ONE press and full release, then Save or Retry.'
+      cue('E = SAVE     R = RETRY');
+      status(calibration() ? 'Recording stopped. E saves this take; R retries a mistake.'
         : 'Take ready — play it, then Save or Retry.');
     };
 

@@ -4,8 +4,8 @@ This is a local recording tool for a controlled keypad experiment. Use test sequ
 
 ## Single-key press/release calibration
 
-The calibration plan is ready: **200 trials, 20 presses per digit**, arranged in
-20 randomized blocks of ten. Each block contains every digit once. This dataset
+The calibration plan is ready: **200 trials, 20 presses per digit**, grouped in
+order: finish all takes for **0**, then **1**, through **9**. This dataset
 has its own plan, manifest, and audio folder, separate from the four-digit PINs.
 
 From the `cs687-padpadtatck` folder, run:
@@ -20,27 +20,29 @@ keypad and microphone fixed, the cover open, and the normal beep enabled.
 
 For each trial:
 
-1. Press **Q**. Keep still during the one-second WAIT period.
-2. At the green **PRESS** cue, press the displayed digit **once** and fully release
-   it. Do not press ENTER or any other key. Keep still afterward.
+1. Press **Q** and wait for the green cue (one second).
+2. Tap the displayed digit **once and let go**. Do not hold it down or press ENTER.
 3. Recording stops automatically after **four seconds**. Listen to the take.
 4. Press **E** to save, or **R** to discard it and retry the same digit with Q.
 
 W allows an early stop after 3.2 seconds. Takes shorter than three seconds are
 rejected. There are no spoken or audible timing cues. If filming for press/release
 annotation, show the finger, key, and on-screen trial ID; do not speak during takes.
-You can pause between trials or blocks and resume at the next unsaved trial.
+The app shows how many of the current digit's 20 takes are saved. You can pause
+between trials or digits and resume at the next unsaved trial.
 Choose a new session ID when starting a new recording session; it is metadata.
 
 Files are saved under `scripts/calibration/`: `plan.csv` (C0001–C0200),
 `manifest.csv` (digit, block, repetition, recording metadata), and `audio/*.wav`.
-The plan and empty manifest are already initialized. **Do not run init again.**
+The plan and manifest are already initialized. Existing recordings count toward
+each digit's target of 20. **Do not run init again.** Trial IDs retain their
+original labels, so IDs may not appear in numerical order after grouping.
 
 ```powershell
 python scripts/record.py audit --dataset calibration
 ```
 
-The audit reports per-digit counts, completed blocks, and basic audio flags.
+The audit reports per-digit counts, completed digits, and basic audio flags.
 Calibration samples are not automatically included in PIN training or its test set.
 
 ## Continue recording four-digit PINs

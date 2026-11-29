@@ -68,20 +68,15 @@ def make_plan(count: int, seed: int) -> list[dict[str, str]]:
     raise ValueError("Could not generate unique PINs; try a smaller count or another seed")
 
 
-def make_calibration_plan(count: int = 200, seed: int = 687) -> list[dict[str, str]]:
-    """One of each digit per randomized block; twenty examples/digit by default."""
+def make_calibration_plan(count: int = 200) -> list[dict[str, str]]:
+    """Record twenty examples of 0, then 1, through 9 by default."""
     if count < 10 or count % 10:
         raise ValueError("Calibration count must be a positive multiple of 10")
-    rng = random.Random(seed)
     rows = []
-    for block in range(1, count // 10 + 1):
-        digits = list("0123456789")
-        rng.shuffle(digits)
-        if rows and digits[0] == rows[-1]["digit"]:
-            digits[0], digits[1] = digits[1], digits[0]
-        for digit in digits:
+    for digit in "0123456789":
+        for repetition in range(1, count // 10 + 1):
             rows.append({"trial_id": f"C{len(rows) + 1:04d}", "digit": digit,
-                         "block": str(block), "repeat": str(block)})
+                         "block": str(repetition), "repeat": str(repetition)})
     return rows
 
 
@@ -91,7 +86,7 @@ def init(count: int, seed: int) -> None:
     if PLAN.exists() or MANIFEST.exists():
         raise FileExistsError("Dataset already initialized; existing recordings were preserved")
     calibration = DATASET == "calibration"
-    rows = make_calibration_plan(count, seed) if calibration else make_plan(count, seed)
+    rows = make_calibration_plan(count) if calibration else make_plan(count, seed)
     with PLAN.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=["trial_id", "digit", "block", "repeat"]
                                 if calibration else ["trial_id", "pin"])
@@ -202,10 +197,16 @@ class Handler(BaseHTTPRequestHandler):
             return
         if route == "/api/state":
             plan = read_csv(PLAN)
-            done = {row["trial_id"] for row in read_csv(MANIFEST)}
+            records = read_csv(MANIFEST)
+            done = {row["trial_id"] for row in records}
             pending = next((row for row in plan if row["trial_id"] not in done), None)
-            self.send_json(200, {"dataset": DATASET, "total": len(plan),
-                                 "completed": len(done), "next": pending})
+            state = {"dataset": DATASET, "total": len(plan), "completed": len(done), "next": pending}
+            if DATASET == "calibration":
+                state["saved_by_digit"] = {str(d): sum(r["digit"] == str(d) for r in records)
+                                           for d in range(10)}
+                state["planned_by_digit"] = {str(d): sum(r["digit"] == str(d) for r in plan)
+                                             for d in range(10)}
+            self.send_json(200, state)
             return
         files = {"/": (WEB / "index.html", "text/html; charset=utf-8"),
                  "/recorder-worklet.js": (WEB / "recorder-worklet.js", "text/javascript; charset=utf-8")}
@@ -243,9 +244,9 @@ def audit() -> None:
     if DATASET == "calibration":
         print("Single-key counts:", {str(d): sum(row["digit"] == str(d) for row in records)
                                      for d in range(10)})
-        print("Completed blocks:", sum(all(row["trial_id"] in {r["trial_id"] for r in records}
-                                          for row in plan if row["block"] == block)
-                                      for block in {row["block"] for row in plan}))
+        print("Completed digits:", sum(sum(row["digit"] == str(d) for row in records)
+                                       >= sum(row["digit"] == str(d) for row in plan)
+                                       for d in range(10)))
     else:
         for position in range(4):
             counts = {str(d): sum(row["pin"][position] == str(d) for row in records)
