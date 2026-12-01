@@ -1,0 +1,34 @@
+{
+  "cnn": {
+    "model": "cnn",
+    "learning_rate": 0.001,
+    "epochs": 30,
+    "seed": 687,
+    "augmentation": false,
+    "stage": "development"
+  },
+  "coatnet": {
+    "model": "coatnet",
+    "learning_rate": 0.0001,
+    "epochs": 100,
+    "seed": 687,
+    "augmentation": true,
+    "stage": "development"
+  },
+  "gru": {
+    "model": "gru",
+    "learning_rate": 0.0001,
+    "epochs": 30,
+    "seed": 687,
+    "augmentation": false,
+    "stage": "development"
+  },
+  "svm": {
+    "model": "svm",
+    "C": 10,
+    "gamma_multiplier": 1,
+    "feature_count": 973,
+    "seed": 687,
+    "stage": "development"
+  }
+}

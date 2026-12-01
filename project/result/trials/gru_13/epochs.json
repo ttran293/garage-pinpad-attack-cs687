@@ -1,0 +1,182 @@
+[
+  {
+    "epoch": 1,
+    "objective_loss": 2.313979387283325,
+    "learning_rate": 0.0003,
+    "seconds": 0.08275810000486672
+  },
+  {
+    "epoch": 2,
+    "objective_loss": 2.2375240325927734,
+    "learning_rate": 0.0003,
+    "seconds": 0.18477030005306005
+  },
+  {
+    "epoch": 3,
+    "objective_loss": 2.1969220638275146,
+    "learning_rate": 0.0003,
+    "seconds": 0.268669200129807
+  },
+  {
+    "epoch": 4,
+    "objective_loss": 2.1499197483062744,
+    "learning_rate": 0.0003,
+    "seconds": 0.35770970000885427
+  },
+  {
+    "epoch": 5,
+    "objective_loss": 2.102435827255249,
+    "learning_rate": 0.0003,
+    "seconds": 0.4394076999742538
+  },
+  {
+    "epoch": 6,
+    "objective_loss": 2.0458967685699463,
+    "learning_rate": 0.0003,
+    "seconds": 0.5286650999914855
+  },
+  {
+    "epoch": 7,
+    "objective_loss": 1.988973617553711,
+    "learning_rate": 0.0003,
+    "seconds": 0.6000383999198675
+  },
+  {
+    "epoch": 8,
+    "objective_loss": 1.9257155656814575,
+    "learning_rate": 0.0003,
+    "seconds": 0.6726393001154065
+  },
+  {
+    "epoch": 9,
+    "objective_loss": 1.8461412191390991,
+    "learning_rate": 0.0003,
+    "seconds": 0.7567398999817669
+  },
+  {
+    "epoch": 10,
+    "objective_loss": 1.7631444931030273,
+    "learning_rate": 0.0003,
+    "seconds": 0.8600969000253826
+  },
+  {
+    "epoch": 11,
+    "objective_loss": 1.67112398147583,
+    "learning_rate": 0.0003,
+    "seconds": 0.9792985001113266
+  },
+  {
+    "epoch": 12,
+    "objective_loss": 1.568857192993164,
+    "learning_rate": 0.0003,
+    "seconds": 1.072344700107351
+  },
+  {
+    "epoch": 13,
+    "objective_loss": 1.4889118671417236,
+    "learning_rate": 0.0003,
+    "seconds": 1.1628279001452029
+  },
+  {
+    "epoch": 14,
+    "objective_loss": 1.3912341594696045,
+    "learning_rate": 0.0003,
+    "seconds": 1.2329309000633657
+  },
+  {
+    "epoch": 15,
+    "objective_loss": 1.306354284286499,
+    "learning_rate": 0.0003,
+    "seconds": 1.3028786999639124
+  },
+  {
+    "epoch": 16,
+    "objective_loss": 1.235276222229004,
+    "learning_rate": 0.0003,
+    "seconds": 1.377032299991697
+  },
+  {
+    "epoch": 17,
+    "objective_loss": 1.1469835042953491,
+    "learning_rate": 0.0003,
+    "seconds": 1.4568525000941008
+  },
+  {
+    "epoch": 18,
+    "objective_loss": 1.0850743055343628,
+    "learning_rate": 0.0003,
+    "seconds": 1.5371274000499398
+  },
+  {
+    "epoch": 19,
+    "objective_loss": 1.006771206855774,
+    "learning_rate": 0.0003,
+    "seconds": 1.6120871999301016
+  },
+  {
+    "epoch": 20,
+    "objective_loss": 0.944456934928894,
+    "learning_rate": 0.0003,
+    "seconds": 1.6850062001030892
+  },
+  {
+    "epoch": 21,
+    "objective_loss": 0.8780056834220886,
+    "learning_rate": 0.0003,
+    "seconds": 1.8010090999305248
+  },
+  {
+    "epoch": 22,
+    "objective_loss": 0.8237830996513367,
+    "learning_rate": 0.0003,
+    "seconds": 1.8737564000766724
+  },
+  {
+    "epoch": 23,
+    "objective_loss": 0.7526770234107971,
+    "learning_rate": 0.0003,
+    "seconds": 1.9497042000293732
+  },
+  {
+    "epoch": 24,
+    "objective_loss": 0.7069078087806702,
+    "learning_rate": 0.0003,
+    "seconds": 2.023480199975893
+  },
+  {
+    "epoch": 25,
+    "objective_loss": 0.6672000885009766,
+    "learning_rate": 0.0003,
+    "seconds": 2.0999249999877065
+  },
+  {
+    "epoch": 26,
+    "objective_loss": 0.6051123738288879,
+    "learning_rate": 0.0003,
+    "seconds": 2.18357009999454
+  },
+  {
+    "epoch": 27,
+    "objective_loss": 0.5665449500083923,
+    "learning_rate": 0.0003,
+    "seconds": 2.25542449997738
+  },
+  {
+    "epoch": 28,
+    "objective_loss": 0.5182157158851624,
+    "learning_rate": 0.0003,
+    "seconds": 2.3267944999970496
+  },
+  {
+    "epoch": 29,
+    "objective_loss": 0.4841189980506897,
+    "learning_rate": 0.0003,
+    "seconds": 2.3994223000481725
+  },
+  {
+    "epoch": 30,
+    "objective_loss": 0.445022851228714,
+    "learning_rate": 0.0003,
+    "seconds": 2.4705912000499666
+  }
+]

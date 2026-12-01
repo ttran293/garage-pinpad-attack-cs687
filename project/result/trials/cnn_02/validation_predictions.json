@@ -1,0 +1,389 @@
+{
+  "score_kind": "softmax_probability",
+  "records": [
+    {
+      "trial_id": "T0072",
+      "actual": "3172",
+      "predicted": "1181",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0231",
+      "actual": "3960",
+      "predicted": "6726",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0339",
+      "actual": "9668",
+      "predicted": "3333",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0365",
+      "actual": "2963",
+      "predicted": "1181",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0356",
+      "actual": "8138",
+      "predicted": "3318",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0176",
+      "actual": "4332",
+      "predicted": "0332",
+      "correct_positions": 3
+    },
+    {
+      "trial_id": "T0396",
+      "actual": "6509",
+      "predicted": "1312",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0022",
+      "actual": "4913",
+      "predicted": "8099",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0078",
+      "actual": "7000",
+      "predicted": "0088",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0011",
+      "actual": "2377",
+      "predicted": "2810",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0385",
+      "actual": "6295",
+      "predicted": "8308",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0184",
+      "actual": "4598",
+      "predicted": "3333",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0043",
+      "actual": "2786",
+      "predicted": "0612",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0161",
+      "actual": "1565",
+      "predicted": "8008",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0380",
+      "actual": "3742",
+      "predicted": "8111",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0206",
+      "actual": "8423",
+      "predicted": "8812",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0044",
+      "actual": "6692",
+      "predicted": "0002",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0057",
+      "actual": "7268",
+      "predicted": "1270",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0398",
+      "actual": "9521",
+      "predicted": "1122",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0076",
+      "actual": "8034",
+      "predicted": "0314",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0284",
+      "actual": "1702",
+      "predicted": "3702",
+      "correct_positions": 3
+    },
+    {
+      "trial_id": "T0109",
+      "actual": "8355",
+      "predicted": "3327",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0254",
+      "actual": "8326",
+      "predicted": "1810",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0065",
+      "actual": "6566",
+      "predicted": "2232",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0063",
+      "actual": "1361",
+      "predicted": "1211",
+      "correct_positions": 2
+    },
+    {
+      "trial_id": "T0030",
+      "actual": "0144",
+      "predicted": "0380",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0329",
+      "actual": "0131",
+      "predicted": "0132",
+      "correct_positions": 3
+    },
+    {
+      "trial_id": "T0307",
+      "actual": "2340",
+      "predicted": "6840",
+      "correct_positions": 2
+    },
+    {
+      "trial_id": "T0129",
+      "actual": "2198",
+      "predicted": "2336",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0145",
+      "actual": "1044",
+      "predicted": "0033",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0283",
+      "actual": "5719",
+      "predicted": "2037",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0271",
+      "actual": "6026",
+      "predicted": "3021",
+      "correct_positions": 2
+    },
+    {
+      "trial_id": "T0301",
+      "actual": "3147",
+      "predicted": "0477",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0377",
+      "actual": "4007",
+      "predicted": "2001",
+      "correct_positions": 2
+    },
+    {
+      "trial_id": "T0144",
+      "actual": "9006",
+      "predicted": "0000",
+      "correct_positions": 2
+    },
+    {
+      "trial_id": "T0270",
+      "actual": "1579",
+      "predicted": "1241",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0100",
+      "actual": "6420",
+      "predicted": "2200",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0223",
+      "actual": "4284",
+      "predicted": "8130",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0179",
+      "actual": "9024",
+      "predicted": "0025",
+      "correct_positions": 2
+    },
+    {
+      "trial_id": "T0025",
+      "actual": "9871",
+      "predicted": "0890",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0328",
+      "actual": "8233",
+      "predicted": "1232",
+      "correct_positions": 2
+    },
+    {
+      "trial_id": "T0287",
+      "actual": "7412",
+      "predicted": "8082",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0222",
+      "actual": "2596",
+      "predicted": "1208",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0086",
+      "actual": "9479",
+      "predicted": "1101",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0318",
+      "actual": "0679",
+      "predicted": "8142",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0005",
+      "actual": "5843",
+      "predicted": "8118",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0205",
+      "actual": "1892",
+      "predicted": "0008",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0331",
+      "actual": "4392",
+      "predicted": "1142",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0255",
+      "actual": "4746",
+      "predicted": "8708",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0015",
+      "actual": "7834",
+      "predicted": "0800",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0126",
+      "actual": "5541",
+      "predicted": "8863",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0117",
+      "actual": "9893",
+      "predicted": "6633",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0007",
+      "actual": "7069",
+      "predicted": "8218",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0079",
+      "actual": "2539",
+      "predicted": "1621",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0018",
+      "actual": "4559",
+      "predicted": "6900",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0120",
+      "actual": "6239",
+      "predicted": "6860",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0310",
+      "actual": "8877",
+      "predicted": "1874",
+      "correct_positions": 2
+    },
+    {
+      "trial_id": "T0135",
+      "actual": "6620",
+      "predicted": "3603",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0379",
+      "actual": "8378",
+      "predicted": "1118",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0130",
+      "actual": "7409",
+      "predicted": "0030",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0303",
+      "actual": "8913",
+      "predicted": "4028",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0116",
+      "actual": "5931",
+      "predicted": "7333",
+      "correct_positions": 1
+    },
+    {
+      "trial_id": "T0200",
+      "actual": "0151",
+      "predicted": "8008",
+      "correct_positions": 0
+    },
+    {
+      "trial_id": "T0267",
+      "actual": "1838",
+      "predicted": "3331",
+      "correct_positions": 1
+    }
+  ]
+}

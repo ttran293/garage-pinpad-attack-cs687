@@ -39,10 +39,10 @@ def split_recordings(rows, seed=687):
     return rows[test_count:], rows[:test_count]
 
 
-def prepare_recordings(rows):
+def prepare_recordings(rows, data_dir=DATA_DIR):
     waves, features, labels = [], [], []
     for row in rows:
-        path = DATA_DIR / row['audio_path']
+        path = Path(data_dir) / row['audio_path']
         audio = read_audio(path)
         waves.append(np.stack([make_clip(audio, t) for t in detect_presses(audio)]))
         features.append(recording_features(path, harmonics=True))
@@ -89,9 +89,10 @@ def prepare_inputs(data, model_name, device, mel=None, normalization=None):
     return inputs, labels, {'mean': mean, 'std': std}, raw
 
 
-def augment_coatnet(waves, normalization, mel, generator):
+def augment_coatnet(waves, normalization, mel, generator, *, shift_fraction=.4,
+                    masks_per_axis=2, mask_width=(0, 6)):
     length = waves.shape[1]
-    shifts = torch.randint(-int(.4 * length), int(.4 * length) + 1,
+    shifts = torch.randint(-int(shift_fraction * length), int(shift_fraction * length) + 1,
                            (len(waves), 1), device=waves.device, generator=generator)
     indices = (torch.arange(length, device=waves.device)[None] - shifts) % length
     images = log_mel(waves.gather(1, indices), mel)
@@ -100,8 +101,8 @@ def augment_coatnet(waves, normalization, mel, generator):
     for axis in (2, 3):
         shape = (1, 1, 64, 1) if axis == 2 else (1, 1, 1, 64)
         bins = torch.arange(64, device=waves.device).view(shape)
-        for _ in range(2):
-            width = torch.randint(0, 7, (len(images), 1, 1, 1),
+        for _ in range(masks_per_axis):
+            width = torch.randint(mask_width[0], mask_width[1] + 1, (len(images), 1, 1, 1),
                                   device=waves.device, generator=generator)
             start = (torch.rand(len(images), 1, 1, 1, device=waves.device,
                                 generator=generator) * (65 - width)).long()
@@ -156,7 +157,13 @@ def save_predictions(path, data, predictions, scores, score_kind):
 
 
 def train_model(fitting, validation, model_name, output_dir, *, epochs=30,
-                learning_rate=None, seed=687, augmentation=True):
+                learning_rate=None, seed=687, augmentation=True, settings=None,
+                augmentation_settings=None):
+    settings = settings or {}
+    schedule = settings.get('lr_schedule', 'linear' if model_name == 'coatnet' else 'constant')
+    if schedule not in ('constant', 'linear'):
+        raise ValueError(f'Unknown LR schedule: {schedule}')
+    augmentation_settings = augmentation_settings or {}
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     random.seed(seed)
@@ -173,20 +180,26 @@ def train_model(fitting, validation, model_name, output_dir, *, epochs=30,
     if validation is not None:
         val_inputs, val_labels, _, _ = prepare_inputs(validation, model_name, device, mel, normalization)
     model = {'cnn': KeypadCNN, 'coatnet': KeypadCoAtNet,
-             'gru': lambda: KeypadGRU(651)}[model_name]().to(device)
+             'gru': lambda: KeypadGRU(651, dropout=settings.get('dropout', .2))}[model_name]().to(device)
     if model_name != 'gru':
         model = model.to(memory_format=torch.channels_last)
     rate = learning_rate if learning_rate is not None else (.0005 if coatnet else .001)
-    optimizer = (torch.optim.AdamW(model.parameters(), lr=rate, weight_decay=.01)
-                 if model_name == 'gru' else torch.optim.Adam(model.parameters(), lr=rate))
-    scheduler = (torch.optim.lr_scheduler.LinearLR(optimizer, start_factor=1., end_factor=.01,
-                                                   total_iters=epochs) if coatnet else None)
+    optimizer_name = settings.get('optimizer', 'AdamW' if model_name == 'gru' else 'Adam')
+    optimizer = {'Adam': torch.optim.Adam, 'AdamW': torch.optim.AdamW}[optimizer_name](
+        model.parameters(), lr=rate,
+        weight_decay=settings.get('weight_decay', .01 if model_name == 'gru' else 0))
+    scheduler = (torch.optim.lr_scheduler.LinearLR(
+        optimizer, start_factor=1., end_factor=settings.get('lr_end_factor', .01),
+        total_iters=epochs) if schedule == 'linear' else None)
     scaler = torch.amp.GradScaler('cuda', enabled=coatnet)
     order_rng = torch.Generator(device=device).manual_seed(seed + 10000)
     augmentation_rng = torch.Generator(device=device).manual_seed(seed + 20000)
-    batch_size = 32 if coatnet else 16
-    config = {'model': model_name, 'epochs': epochs, 'learning_rate': rate,
-              'seed': seed, 'batch_size': batch_size, 'augmentation': coatnet and augmentation}
+    batch_size = settings.get('batch_size', 32 if coatnet else 16)
+    config = {key: value for key, value in settings.items() if key not in ('learning_rates', 'epochs')}
+    config.update(model=model_name, epochs=epochs, learning_rate=rate, seed=seed,
+                  batch_size=batch_size, augmentation=coatnet and augmentation)
+    if coatnet:
+        config['augmentation_settings'] = augmentation_settings
     write_json(output_dir / 'config.json', config)
     history, epoch_log = [], []
     started = time.perf_counter()
@@ -197,7 +210,8 @@ def train_model(fitting, validation, model_name, output_dir, *, epochs=30,
         total_loss = torch.zeros((), device=device)
         for indices in order.split(batch_size):
             optimizer.zero_grad(set_to_none=True)
-            batch = (augment_coatnet(waves[indices], normalization, mel, augmentation_rng)
+            batch = (augment_coatnet(waves[indices], normalization, mel, augmentation_rng,
+                                    **augmentation_settings)
                      if coatnet and augmentation else inputs[indices])
             with torch.autocast('cuda', dtype=torch.float16, enabled=coatnet):
                 logits = model(batch).reshape(-1, 10)
@@ -205,7 +219,7 @@ def train_model(fitting, validation, model_name, output_dir, *, epochs=30,
             scaler.scale(loss).backward()
             if model_name == 'gru':
                 scaler.unscale_(optimizer)
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 2.)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), settings.get('gradient_clip_norm', 2.))
             scaler.step(optimizer)
             scaler.update()
             total_loss += loss.detach() * len(indices)
@@ -245,7 +259,8 @@ def train_model(fitting, validation, model_name, output_dir, *, epochs=30,
     return model, normalization, result
 
 
-def train_svm(fitting, validation, output_dir, *, C=10, gamma_multiplier=1, feature_count=973):
+def train_svm(fitting, validation, output_dir, *, C=10, gamma_multiplier=1,
+              feature_count=973, kernel='rbf'):
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
@@ -253,8 +268,9 @@ def train_svm(fitting, validation, output_dir, *, C=10, gamma_multiplier=1, feat
     features = fitting['features'][:, :, :feature_count].reshape(-1, feature_count)
     scaled = model.named_steps['blockscaler'].fit_transform(features)
     gamma = gamma_multiplier / (feature_count * float(scaled.var()))
-    model.named_steps['svc'].set_params(gamma=gamma).fit(scaled, fitting['labels'].ravel())
-    config = {'model': 'svm', 'C': C, 'gamma_multiplier': gamma_multiplier, 'feature_count': feature_count}
+    model.named_steps['svc'].set_params(gamma=gamma, kernel=kernel).fit(scaled, fitting['labels'].ravel())
+    config = {'model': 'svm', 'C': C, 'gamma_multiplier': gamma_multiplier,
+              'feature_count': feature_count, 'kernel': kernel}
     result = {'config': config, 'numeric_gamma': gamma, 'device': 'CPU',
               'normalization_fit_ids': fitting['ids']}
     for name, data in [('train', fitting), ('validation', validation)]:

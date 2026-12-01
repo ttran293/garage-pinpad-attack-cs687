@@ -1,11 +1,5 @@
 {
   "manifest": "scripts/data/manifest.csv",
-  "split": {
-    "seed": 687,
-    "validation_seed": 1687,
-    "test_recordings": 80,
-    "validation_recordings": 64
-  },
   "training_seed": 687,
   "final_neural_seeds": [687, 1687, 2687],
   "models": {
@@ -59,7 +53,6 @@
     "svm_feature_counts": [651, 973]
   },
   "selection": {
-    "last_epoch_only": true,
     "ranking": [
       {"metric": "pins", "order": "descending"},
       {"metric": "digits", "order": "descending"},

@@ -1,0 +1,10 @@
+{
+  "optimizer": "Adam",
+  "batch_size": 16,
+  "lr_schedule": "constant",
+  "augmentation": false,
+  "model": "cnn",
+  "epochs": 100,
+  "learning_rate": 0.0003,
+  "seed": 687
+}

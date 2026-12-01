@@ -1,0 +1,182 @@
+[
+  {
+    "epoch": 1,
+    "objective_loss": 2.308884382247925,
+    "learning_rate": 0.0001,
+    "seconds": 0.05535600000075647
+  },
+  {
+    "epoch": 2,
+    "objective_loss": 2.279111385345459,
+    "learning_rate": 0.0001,
+    "seconds": 0.11970189999919967
+  },
+  {
+    "epoch": 3,
+    "objective_loss": 2.249135971069336,
+    "learning_rate": 0.0001,
+    "seconds": 0.17188800000076299
+  },
+  {
+    "epoch": 4,
+    "objective_loss": 2.231891632080078,
+    "learning_rate": 0.0001,
+    "seconds": 0.22451550000187126
+  },
+  {
+    "epoch": 5,
+    "objective_loss": 2.210606098175049,
+    "learning_rate": 0.0001,
+    "seconds": 0.27640579999933834
+  },
+  {
+    "epoch": 6,
+    "objective_loss": 2.194185495376587,
+    "learning_rate": 0.0001,
+    "seconds": 0.3249221000005491
+  },
+  {
+    "epoch": 7,
+    "objective_loss": 2.173894166946411,
+    "learning_rate": 0.0001,
+    "seconds": 0.3797374999994645
+  },
+  {
+    "epoch": 8,
+    "objective_loss": 2.1576430797576904,
+    "learning_rate": 0.0001,
+    "seconds": 0.4290594999984023
+  },
+  {
+    "epoch": 9,
+    "objective_loss": 2.1330184936523438,
+    "learning_rate": 0.0001,
+    "seconds": 0.48442230000000563
+  },
+  {
+    "epoch": 10,
+    "objective_loss": 2.1121084690093994,
+    "learning_rate": 0.0001,
+    "seconds": 0.5329440999994404
+  },
+  {
+    "epoch": 11,
+    "objective_loss": 2.0860190391540527,
+    "learning_rate": 0.0001,
+    "seconds": 0.5920006999986072
+  },
+  {
+    "epoch": 12,
+    "objective_loss": 2.065448760986328,
+    "learning_rate": 0.0001,
+    "seconds": 0.6435402999995858
+  },
+  {
+    "epoch": 13,
+    "objective_loss": 2.0356009006500244,
+    "learning_rate": 0.0001,
+    "seconds": 0.6942536999995355
+  },
+  {
+    "epoch": 14,
+    "objective_loss": 2.0103132724761963,
+    "learning_rate": 0.0001,
+    "seconds": 0.7493590000012773
+  },
+  {
+    "epoch": 15,
+    "objective_loss": 1.9843387603759766,
+    "learning_rate": 0.0001,
+    "seconds": 0.7959372000004805
+  },
+  {
+    "epoch": 16,
+    "objective_loss": 1.9448755979537964,
+    "learning_rate": 0.0001,
+    "seconds": 0.8494132999985595
+  },
+  {
+    "epoch": 17,
+    "objective_loss": 1.9134196043014526,
+    "learning_rate": 0.0001,
+    "seconds": 0.898275300001842
+  },
+  {
+    "epoch": 18,
+    "objective_loss": 1.889322280883789,
+    "learning_rate": 0.0001,
+    "seconds": 0.9459619000008388
+  },
+  {
+    "epoch": 19,
+    "objective_loss": 1.854570984840393,
+    "learning_rate": 0.0001,
+    "seconds": 0.9995894999992743
+  },
+  {
+    "epoch": 20,
+    "objective_loss": 1.8305625915527344,
+    "learning_rate": 0.0001,
+    "seconds": 1.0514976999984356
+  },
+  {
+    "epoch": 21,
+    "objective_loss": 1.7874897718429565,
+    "learning_rate": 0.0001,
+    "seconds": 1.1158202000005986
+  },
+  {
+    "epoch": 22,
+    "objective_loss": 1.7501471042633057,
+    "learning_rate": 0.0001,
+    "seconds": 1.1653048000007402
+  },
+  {
+    "epoch": 23,
+    "objective_loss": 1.7162779569625854,
+    "learning_rate": 0.0001,
+    "seconds": 1.218316099999356
+  },
+  {
+    "epoch": 24,
+    "objective_loss": 1.6890478134155273,
+    "learning_rate": 0.0001,
+    "seconds": 1.2704301999983727
+  },
+  {
+    "epoch": 25,
+    "objective_loss": 1.6504652500152588,
+    "learning_rate": 0.0001,
+    "seconds": 1.3201440000011644
+  },
+  {
+    "epoch": 26,
+    "objective_loss": 1.6115875244140625,
+    "learning_rate": 0.0001,
+    "seconds": 1.3741360999993049
+  },
+  {
+    "epoch": 27,
+    "objective_loss": 1.5830835103988647,
+    "learning_rate": 0.0001,
+    "seconds": 1.4228442999992694
+  },
+  {
+    "epoch": 28,
+    "objective_loss": 1.554481863975525,
+    "learning_rate": 0.0001,
+    "seconds": 1.478516099999979
+  },
+  {
+    "epoch": 29,
+    "objective_loss": 1.514567255973816,
+    "learning_rate": 0.0001,
+    "seconds": 1.528410700000677
+  },
+  {
+    "epoch": 30,
+    "objective_loss": 1.4733895063400269,
+    "learning_rate": 0.0001,
+    "seconds": 1.5805360000013025
+  }
+]

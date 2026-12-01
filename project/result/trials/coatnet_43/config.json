@@ -1,0 +1,19 @@
+{
+  "optimizer": "Adam",
+  "batch_size": 32,
+  "lr_schedule": "linear",
+  "lr_end_factor": 0.01,
+  "augmentation": true,
+  "model": "coatnet",
+  "epochs": 100,
+  "learning_rate": 0.0001,
+  "seed": 687,
+  "augmentation_settings": {
+    "shift_fraction": 0.4,
+    "masks_per_axis": 2,
+    "mask_width": [
+      0,
+      6
+    ]
+  }
+}

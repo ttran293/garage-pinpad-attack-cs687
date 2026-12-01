@@ -1,0 +1,182 @@
+[
+  {
+    "epoch": 1,
+    "objective_loss": 2.3164165019989014,
+    "learning_rate": 0.0001,
+    "seconds": 0.31333620000077644
+  },
+  {
+    "epoch": 2,
+    "objective_loss": 2.276196002960205,
+    "learning_rate": 0.0001,
+    "seconds": 0.3746035000003758
+  },
+  {
+    "epoch": 3,
+    "objective_loss": 2.2518680095672607,
+    "learning_rate": 0.0001,
+    "seconds": 0.4268682000001718
+  },
+  {
+    "epoch": 4,
+    "objective_loss": 2.2319231033325195,
+    "learning_rate": 0.0001,
+    "seconds": 0.47505160000218893
+  },
+  {
+    "epoch": 5,
+    "objective_loss": 2.211656332015991,
+    "learning_rate": 0.0001,
+    "seconds": 0.5246036999997159
+  },
+  {
+    "epoch": 6,
+    "objective_loss": 2.189424514770508,
+    "learning_rate": 0.0001,
+    "seconds": 0.5768806000014592
+  },
+  {
+    "epoch": 7,
+    "objective_loss": 2.1707844734191895,
+    "learning_rate": 0.0001,
+    "seconds": 0.6295393000000331
+  },
+  {
+    "epoch": 8,
+    "objective_loss": 2.1555349826812744,
+    "learning_rate": 0.0001,
+    "seconds": 0.6826245000011113
+  },
+  {
+    "epoch": 9,
+    "objective_loss": 2.1359684467315674,
+    "learning_rate": 0.0001,
+    "seconds": 0.7296755999996094
+  },
+  {
+    "epoch": 10,
+    "objective_loss": 2.108297109603882,
+    "learning_rate": 0.0001,
+    "seconds": 0.7801127000020642
+  },
+  {
+    "epoch": 11,
+    "objective_loss": 2.0926597118377686,
+    "learning_rate": 0.0001,
+    "seconds": 0.8413830000026792
+  },
+  {
+    "epoch": 12,
+    "objective_loss": 2.067319869995117,
+    "learning_rate": 0.0001,
+    "seconds": 0.8930959000026633
+  },
+  {
+    "epoch": 13,
+    "objective_loss": 2.037276029586792,
+    "learning_rate": 0.0001,
+    "seconds": 0.96288320000167
+  },
+  {
+    "epoch": 14,
+    "objective_loss": 2.013762950897217,
+    "learning_rate": 0.0001,
+    "seconds": 1.0281678999999713
+  },
+  {
+    "epoch": 15,
+    "objective_loss": 1.9881610870361328,
+    "learning_rate": 0.0001,
+    "seconds": 1.0910607000005257
+  },
+  {
+    "epoch": 16,
+    "objective_loss": 1.9525806903839111,
+    "learning_rate": 0.0001,
+    "seconds": 1.1563429000016185
+  },
+  {
+    "epoch": 17,
+    "objective_loss": 1.9253345727920532,
+    "learning_rate": 0.0001,
+    "seconds": 1.2185548000015842
+  },
+  {
+    "epoch": 18,
+    "objective_loss": 1.8876336812973022,
+    "learning_rate": 0.0001,
+    "seconds": 1.2698426000024483
+  },
+  {
+    "epoch": 19,
+    "objective_loss": 1.8544012308120728,
+    "learning_rate": 0.0001,
+    "seconds": 1.324818299999606
+  },
+  {
+    "epoch": 20,
+    "objective_loss": 1.8217848539352417,
+    "learning_rate": 0.0001,
+    "seconds": 1.3746672000015678
+  },
+  {
+    "epoch": 21,
+    "objective_loss": 1.7816009521484375,
+    "learning_rate": 0.0001,
+    "seconds": 1.4405576000026485
+  },
+  {
+    "epoch": 22,
+    "objective_loss": 1.7624915838241577,
+    "learning_rate": 0.0001,
+    "seconds": 1.4886779000007664
+  },
+  {
+    "epoch": 23,
+    "objective_loss": 1.7131108045578003,
+    "learning_rate": 0.0001,
+    "seconds": 1.540928400001576
+  },
+  {
+    "epoch": 24,
+    "objective_loss": 1.6801283359527588,
+    "learning_rate": 0.0001,
+    "seconds": 1.5909874999997555
+  },
+  {
+    "epoch": 25,
+    "objective_loss": 1.6538342237472534,
+    "learning_rate": 0.0001,
+    "seconds": 1.6414553000031447
+  },
+  {
+    "epoch": 26,
+    "objective_loss": 1.621423363685608,
+    "learning_rate": 0.0001,
+    "seconds": 1.6941375000023982
+  },
+  {
+    "epoch": 27,
+    "objective_loss": 1.584851622581482,
+    "learning_rate": 0.0001,
+    "seconds": 1.7433326999998826
+  },
+  {
+    "epoch": 28,
+    "objective_loss": 1.5555475950241089,
+    "learning_rate": 0.0001,
+    "seconds": 1.7976403000029677
+  },
+  {
+    "epoch": 29,
+    "objective_loss": 1.5176395177841187,
+    "learning_rate": 0.0001,
+    "seconds": 1.8481629000016255
+  },
+  {
+    "epoch": 30,
+    "objective_loss": 1.4806244373321533,
+    "learning_rate": 0.0001,
+    "seconds": 1.8973103999996965
+  }
+]

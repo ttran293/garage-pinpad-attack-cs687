@@ -1,0 +1,92 @@
+{
+  "training_exit": 0,
+  "saved_models": 66,
+  "passed": true,
+  "inspected_trials": 66,
+  "issues": [],
+  "test_results": [
+    {
+      "model": "cnn",
+      "seed": 687,
+      "correct_digits": 62,
+      "total_digits": 320,
+      "complete_pins": 0,
+      "total_pins": 80
+    },
+    {
+      "model": "cnn",
+      "seed": 1687,
+      "correct_digits": 63,
+      "total_digits": 320,
+      "complete_pins": 0,
+      "total_pins": 80
+    },
+    {
+      "model": "cnn",
+      "seed": 2687,
+      "correct_digits": 52,
+      "total_digits": 320,
+      "complete_pins": 0,
+      "total_pins": 80
+    },
+    {
+      "model": "coatnet",
+      "seed": 687,
+      "correct_digits": 90,
+      "total_digits": 320,
+      "complete_pins": 0,
+      "total_pins": 80
+    },
+    {
+      "model": "coatnet",
+      "seed": 1687,
+      "correct_digits": 98,
+      "total_digits": 320,
+      "complete_pins": 0,
+      "total_pins": 80
+    },
+    {
+      "model": "coatnet",
+      "seed": 2687,
+      "correct_digits": 97,
+      "total_digits": 320,
+      "complete_pins": 3,
+      "total_pins": 80
+    },
+    {
+      "model": "gru",
+      "seed": 687,
+      "correct_digits": 75,
+      "total_digits": 320,
+      "complete_pins": 0,
+      "total_pins": 80
+    },
+    {
+      "model": "gru",
+      "seed": 1687,
+      "correct_digits": 82,
+      "total_digits": 320,
+      "complete_pins": 0,
+      "total_pins": 80
+    },
+    {
+      "model": "gru",
+      "seed": 2687,
+      "correct_digits": 70,
+      "total_digits": 320,
+      "complete_pins": 1,
+      "total_pins": 80
+    },
+    {
+      "model": "svm",
+      "seed": 687,
+      "correct_digits": 130,
+      "total_digits": 320,
+      "complete_pins": 4,
+      "total_pins": 80
+    }
+  ],
+  "full_grid_expected": 66,
+  "plots_generated": false,
+  "paper_generated": false
+}

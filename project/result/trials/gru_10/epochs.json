@@ -1,0 +1,182 @@
+[
+  {
+    "epoch": 1,
+    "objective_loss": 2.3209969997406006,
+    "learning_rate": 0.0001,
+    "seconds": 0.157668000087142
+  },
+  {
+    "epoch": 2,
+    "objective_loss": 2.2818899154663086,
+    "learning_rate": 0.0001,
+    "seconds": 0.27650950010865927
+  },
+  {
+    "epoch": 3,
+    "objective_loss": 2.2632334232330322,
+    "learning_rate": 0.0001,
+    "seconds": 0.346067100064829
+  },
+  {
+    "epoch": 4,
+    "objective_loss": 2.2340826988220215,
+    "learning_rate": 0.0001,
+    "seconds": 0.4158973000012338
+  },
+  {
+    "epoch": 5,
+    "objective_loss": 2.214231252670288,
+    "learning_rate": 0.0001,
+    "seconds": 0.486549099907279
+  },
+  {
+    "epoch": 6,
+    "objective_loss": 2.1940484046936035,
+    "learning_rate": 0.0001,
+    "seconds": 0.5659564000088722
+  },
+  {
+    "epoch": 7,
+    "objective_loss": 2.174790382385254,
+    "learning_rate": 0.0001,
+    "seconds": 0.6385411000810564
+  },
+  {
+    "epoch": 8,
+    "objective_loss": 2.1661899089813232,
+    "learning_rate": 0.0001,
+    "seconds": 0.7219917001202703
+  },
+  {
+    "epoch": 9,
+    "objective_loss": 2.1448259353637695,
+    "learning_rate": 0.0001,
+    "seconds": 0.797244600020349
+  },
+  {
+    "epoch": 10,
+    "objective_loss": 2.1249284744262695,
+    "learning_rate": 0.0001,
+    "seconds": 0.8690309999510646
+  },
+  {
+    "epoch": 11,
+    "objective_loss": 2.1009485721588135,
+    "learning_rate": 0.0001,
+    "seconds": 0.9750469999853522
+  },
+  {
+    "epoch": 12,
+    "objective_loss": 2.0810375213623047,
+    "learning_rate": 0.0001,
+    "seconds": 1.0620041000656784
+  },
+  {
+    "epoch": 13,
+    "objective_loss": 2.062528610229492,
+    "learning_rate": 0.0001,
+    "seconds": 1.1410519999917597
+  },
+  {
+    "epoch": 14,
+    "objective_loss": 2.0360262393951416,
+    "learning_rate": 0.0001,
+    "seconds": 1.2214279999025166
+  },
+  {
+    "epoch": 15,
+    "objective_loss": 2.0172007083892822,
+    "learning_rate": 0.0001,
+    "seconds": 1.308419100008905
+  },
+  {
+    "epoch": 16,
+    "objective_loss": 1.9957013130187988,
+    "learning_rate": 0.0001,
+    "seconds": 1.3875287999399006
+  },
+  {
+    "epoch": 17,
+    "objective_loss": 1.9641296863555908,
+    "learning_rate": 0.0001,
+    "seconds": 1.4649410001002252
+  },
+  {
+    "epoch": 18,
+    "objective_loss": 1.9382872581481934,
+    "learning_rate": 0.0001,
+    "seconds": 1.558598899981007
+  },
+  {
+    "epoch": 19,
+    "objective_loss": 1.916603446006775,
+    "learning_rate": 0.0001,
+    "seconds": 1.658650299999863
+  },
+  {
+    "epoch": 20,
+    "objective_loss": 1.8861987590789795,
+    "learning_rate": 0.0001,
+    "seconds": 1.7560270999092609
+  },
+  {
+    "epoch": 21,
+    "objective_loss": 1.8556822538375854,
+    "learning_rate": 0.0001,
+    "seconds": 1.8667929000221193
+  },
+  {
+    "epoch": 22,
+    "objective_loss": 1.8255764245986938,
+    "learning_rate": 0.0001,
+    "seconds": 1.9565536000300199
+  },
+  {
+    "epoch": 23,
+    "objective_loss": 1.7929173707962036,
+    "learning_rate": 0.0001,
+    "seconds": 2.031603900017217
+  },
+  {
+    "epoch": 24,
+    "objective_loss": 1.765320062637329,
+    "learning_rate": 0.0001,
+    "seconds": 2.1011638999916613
+  },
+  {
+    "epoch": 25,
+    "objective_loss": 1.731196403503418,
+    "learning_rate": 0.0001,
+    "seconds": 2.1736880999524146
+  },
+  {
+    "epoch": 26,
+    "objective_loss": 1.7016568183898926,
+    "learning_rate": 0.0001,
+    "seconds": 2.2514837000053376
+  },
+  {
+    "epoch": 27,
+    "objective_loss": 1.672137975692749,
+    "learning_rate": 0.0001,
+    "seconds": 2.3314348000567406
+  },
+  {
+    "epoch": 28,
+    "objective_loss": 1.6365586519241333,
+    "learning_rate": 0.0001,
+    "seconds": 2.404374700039625
+  },
+  {
+    "epoch": 29,
+    "objective_loss": 1.6038345098495483,
+    "learning_rate": 0.0001,
+    "seconds": 2.4746157999616116
+  },
+  {
+    "epoch": 30,
+    "objective_loss": 1.5666289329528809,
+    "learning_rate": 0.0001,
+    "seconds": 2.5447764000855386
+  }
+]

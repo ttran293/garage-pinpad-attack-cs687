@@ -50,13 +50,13 @@ class KeypadCoAtNet(nn.Module):
 
 
 class KeypadGRU(nn.Module):
-    def __init__(self, feature_count):
+    def __init__(self, feature_count, dropout=0.2):
         super().__init__()
         self.encoder = nn.Sequential(
             nn.Linear(feature_count, 128),
             nn.LayerNorm(128),
             nn.ReLU(),
-            nn.Dropout(0.2),
+            nn.Dropout(dropout),
         )
         self.context = nn.GRU(128, 64, batch_first=True, bidirectional=True)
         self.output = nn.Linear(128, 10)

@@ -1,0 +1,182 @@
+[
+  {
+    "epoch": 1,
+    "objective_loss": 2.3116660118103027,
+    "learning_rate": 0.0001,
+    "seconds": 0.05087239999920712
+  },
+  {
+    "epoch": 2,
+    "objective_loss": 2.272865056991577,
+    "learning_rate": 0.0001,
+    "seconds": 0.1139508999985992
+  },
+  {
+    "epoch": 3,
+    "objective_loss": 2.2485687732696533,
+    "learning_rate": 0.0001,
+    "seconds": 0.16257169999880716
+  },
+  {
+    "epoch": 4,
+    "objective_loss": 2.2282826900482178,
+    "learning_rate": 0.0001,
+    "seconds": 0.2155482000016491
+  },
+  {
+    "epoch": 5,
+    "objective_loss": 2.2094316482543945,
+    "learning_rate": 0.0001,
+    "seconds": 0.2756002999994962
+  },
+  {
+    "epoch": 6,
+    "objective_loss": 2.1936023235321045,
+    "learning_rate": 0.0001,
+    "seconds": 0.3396957000004477
+  },
+  {
+    "epoch": 7,
+    "objective_loss": 2.1714890003204346,
+    "learning_rate": 0.0001,
+    "seconds": 0.4054531000001589
+  },
+  {
+    "epoch": 8,
+    "objective_loss": 2.1484134197235107,
+    "learning_rate": 0.0001,
+    "seconds": 0.4664714999998978
+  },
+  {
+    "epoch": 9,
+    "objective_loss": 2.132275104522705,
+    "learning_rate": 0.0001,
+    "seconds": 0.5205931999989843
+  },
+  {
+    "epoch": 10,
+    "objective_loss": 2.108933210372925,
+    "learning_rate": 0.0001,
+    "seconds": 0.5765977000010025
+  },
+  {
+    "epoch": 11,
+    "objective_loss": 2.077915906906128,
+    "learning_rate": 0.0001,
+    "seconds": 0.6411757999994734
+  },
+  {
+    "epoch": 12,
+    "objective_loss": 2.059760808944702,
+    "learning_rate": 0.0001,
+    "seconds": 0.6912217999997665
+  },
+  {
+    "epoch": 13,
+    "objective_loss": 2.030881643295288,
+    "learning_rate": 0.0001,
+    "seconds": 0.7460197000000335
+  },
+  {
+    "epoch": 14,
+    "objective_loss": 2.0009613037109375,
+    "learning_rate": 0.0001,
+    "seconds": 0.7939245999987179
+  },
+  {
+    "epoch": 15,
+    "objective_loss": 1.9733508825302124,
+    "learning_rate": 0.0001,
+    "seconds": 0.8465928000005079
+  },
+  {
+    "epoch": 16,
+    "objective_loss": 1.9340946674346924,
+    "learning_rate": 0.0001,
+    "seconds": 0.9009508000017377
+  },
+  {
+    "epoch": 17,
+    "objective_loss": 1.9112417697906494,
+    "learning_rate": 0.0001,
+    "seconds": 0.9657508000018424
+  },
+  {
+    "epoch": 18,
+    "objective_loss": 1.8763033151626587,
+    "learning_rate": 0.0001,
+    "seconds": 1.0289124000009906
+  },
+  {
+    "epoch": 19,
+    "objective_loss": 1.8410667181015015,
+    "learning_rate": 0.0001,
+    "seconds": 1.0933561000019836
+  },
+  {
+    "epoch": 20,
+    "objective_loss": 1.81294846534729,
+    "learning_rate": 0.0001,
+    "seconds": 1.153206200000568
+  },
+  {
+    "epoch": 21,
+    "objective_loss": 1.777261734008789,
+    "learning_rate": 0.0001,
+    "seconds": 1.2137122999993153
+  },
+  {
+    "epoch": 22,
+    "objective_loss": 1.7437362670898438,
+    "learning_rate": 0.0001,
+    "seconds": 1.2659081000019796
+  },
+  {
+    "epoch": 23,
+    "objective_loss": 1.70654296875,
+    "learning_rate": 0.0001,
+    "seconds": 1.315580400001636
+  },
+  {
+    "epoch": 24,
+    "objective_loss": 1.6696079969406128,
+    "learning_rate": 0.0001,
+    "seconds": 1.3719074000000546
+  },
+  {
+    "epoch": 25,
+    "objective_loss": 1.6300318241119385,
+    "learning_rate": 0.0001,
+    "seconds": 1.4205732000009448
+  },
+  {
+    "epoch": 26,
+    "objective_loss": 1.6002835035324097,
+    "learning_rate": 0.0001,
+    "seconds": 1.4722833000014361
+  },
+  {
+    "epoch": 27,
+    "objective_loss": 1.568912386894226,
+    "learning_rate": 0.0001,
+    "seconds": 1.5217249000015727
+  },
+  {
+    "epoch": 28,
+    "objective_loss": 1.5400590896606445,
+    "learning_rate": 0.0001,
+    "seconds": 1.5715726999987965
+  },
+  {
+    "epoch": 29,
+    "objective_loss": 1.5045770406723022,
+    "learning_rate": 0.0001,
+    "seconds": 1.6241312000020116
+  },
+  {
+    "epoch": 30,
+    "objective_loss": 1.4693329334259033,
+    "learning_rate": 0.0001,
+    "seconds": 1.6738838000019314
+  }
+]

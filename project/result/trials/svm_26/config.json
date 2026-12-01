@@ -1,0 +1,7 @@
+{
+  "model": "svm",
+  "C": 10,
+  "gamma_multiplier": 1,
+  "feature_count": 973,
+  "kernel": "rbf"
+}
