@@ -1,0 +1,70 @@
+{
+  "manifest": "scripts/data/manifest.csv",
+  "split": {
+    "seed": 687,
+    "validation_seed": 1687,
+    "test_recordings": 80,
+    "validation_recordings": 64
+  },
+  "training_seed": 687,
+  "final_neural_seeds": [687, 1687, 2687],
+  "models": {
+    "cnn": {
+      "learning_rates": [0.0003, 0.001, 0.003],
+      "epochs": [30, 100, 300],
+      "optimizer": "Adam",
+      "batch_size": 16,
+      "lr_schedule": "constant",
+      "augmentation": false
+    },
+    "coatnet": {
+      "learning_rates": [0.0001, 0.0003, 0.0005],
+      "epochs": [100, 300, 600],
+      "optimizer": "Adam",
+      "batch_size": 32,
+      "lr_schedule": "linear",
+      "lr_end_factor": 0.01,
+      "augmentation": true
+    },
+    "gru": {
+      "learning_rates": [0.0001, 0.0003, 0.001],
+      "epochs": [30, 100, 300],
+      "optimizer": "AdamW",
+      "batch_size": 16,
+      "lr_schedule": "constant",
+      "weight_decay": 0.01,
+      "dropout": 0.2,
+      "gradient_clip_norm": 2.0,
+      "augmentation": false
+    },
+    "svm": {
+      "C": [0.1, 1, 10, 100],
+      "gamma_multipliers": [0.1, 1, 10],
+      "kernel": "rbf",
+      "feature_count": 973
+    }
+  },
+  "augmentation": {
+    "shift_fraction": 0.4,
+    "masks_per_axis": 2,
+    "mask_width": [0, 6]
+  },
+  "comparisons": {
+    "coatnet_augmentation": {
+      "learning_rate": 0.0003,
+      "epochs": 300,
+      "seeds": [687, 1687, 2687],
+      "augmentation": [false, true]
+    },
+    "svm_feature_counts": [651, 973]
+  },
+  "selection": {
+    "last_epoch_only": true,
+    "ranking": [
+      {"metric": "pins", "order": "descending"},
+      {"metric": "digits", "order": "descending"},
+      {"metric": "loss", "order": "ascending"},
+      {"metric": "configuration_order", "order": "ascending"}
+    ]
+  }
+}
