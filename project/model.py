@@ -66,5 +66,6 @@ class KeypadGRU(nn.Module):
         return self.output(context)
 
 
-def make_keypad_svm():
-    return make_pipeline(BlockScaler(HARMONIC_BLOCKS), SVC(C=10, kernel="rbf", gamma="scale"))
+def make_keypad_svm(*, C=10, gamma="scale", feature_count=973):
+    blocks = (651,) if feature_count == 651 else HARMONIC_BLOCKS
+    return make_pipeline(BlockScaler(blocks), SVC(C=C, kernel="rbf", gamma=gamma, cache_size=512))
