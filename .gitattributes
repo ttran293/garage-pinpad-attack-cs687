@@ -1,2 +1,4 @@
 scripts/data/audio/*.wav filter=lfs diff=lfs merge=lfs -text
 scripts/calibration/audio/*.wav filter=lfs diff=lfs merge=lfs -text
+project/result/run/**/*.pt filter=lfs diff=lfs merge=lfs -text
+project/result/run/**/*.joblib filter=lfs diff=lfs merge=lfs -text
