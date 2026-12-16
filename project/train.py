@@ -274,8 +274,11 @@ def main():
     parser.add_argument('--C', type=float, default=10)
     parser.add_argument('--gamma-multiplier', type=float, default=1)
     parser.add_argument('--split', type=Path)
+    parser.add_argument('--final', action='store_true', help='Fit on development_ids and evaluate test_ids from --split')
     parser.add_argument('--output-dir', type=Path)
     args = parser.parse_args()
+    if args.final and not args.split:
+        parser.error('--final requires --split')
     rows = read_manifest()
     if args.inspect:
         for row in rows:
@@ -284,20 +287,39 @@ def main():
     if args.split:
         split = json.loads(args.split.read_text(encoding='utf-8'))
         by_id = {row['trial_id']: row for row in rows}
-        fitting_rows = [by_id[i] for i in split['fit_ids']]
-        validation_rows = [by_id[i] for i in split['validation_ids']]
+        fitting_rows = [by_id[i] for i in split['development_ids' if args.final else 'fit_ids']]
+        validation_rows = None if args.final else [by_id[i] for i in split['validation_ids']]
     else:
         fitting_rows, validation_rows = split_recordings(rows, args.seed)
-    fitting, validation = prepare_recordings(fitting_rows), prepare_recordings(validation_rows)
+    fitting = prepare_recordings(fitting_rows)
+    validation = prepare_recordings(validation_rows) if validation_rows is not None else None
+    test = prepare_recordings([by_id[i] for i in split['test_ids']]) if args.final else None
     output = args.output_dir or PROJECT_DIR / 'runs' / datetime.now().strftime('training_%Y%m%d_%H%M%S')
     for name in (['cnn', 'coatnet'] if args.model == 'both' else [args.model]):
         if name == 'svm':
-            _, result = train_svm(fitting, validation, output / name, C=args.C,
+            model, result = train_svm(fitting, validation, output / name, C=args.C,
                                   gamma_multiplier=args.gamma_multiplier)
         else:
-            _, _, result = train_model(fitting, validation, name, output / name,
+            model, normalization, result = train_model(fitting, validation, name, output / name,
                                       epochs=args.epochs, learning_rate=args.learning_rate,
                                       seed=args.seed)
+        if test is not None:
+            if name == 'svm':
+                features = test['features'].reshape(-1, test['features'].shape[-1])
+                predictions = model.predict(features).reshape(-1, 4)
+                scores = model.decision_function(features).reshape(-1, 4, 10)
+                metrics = score_predictions(test['labels'], predictions)
+                score_kind = 'uncalibrated_ovr_decision'
+            else:
+                device = next(model.parameters()).device
+                mel = make_mel_transform(device) if name != 'gru' else None
+                inputs, labels, _, _ = prepare_inputs(test, name, device, mel, normalization)
+                metrics, predictions, scores = evaluate_model(model, inputs, labels, name)
+                score_kind = 'softmax_probability'
+            save_predictions(output / name / 'test_predictions', test, predictions, scores, score_kind)
+            result['test'] = metrics
+            write_json(output / name / 'test_result.json', {'test': metrics})
+            write_json(output / name / 'metrics.json', result)
         print(json.dumps(result, indent=2))
 
 
