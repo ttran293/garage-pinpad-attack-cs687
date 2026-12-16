@@ -1,14 +1,9 @@
 import timm
 from sklearn.pipeline import make_pipeline
 from sklearn.svm import SVC
+from sklearn.preprocessing import StandardScaler
 from torch import nn
 from torch.nn import functional as F
-
-if __package__:
-    from .enhanced_features import BlockScaler, HARMONIC_BLOCKS
-else:
-    from enhanced_features import BlockScaler, HARMONIC_BLOCKS
-
 
 class KeypadCNN(nn.Module):
     def __init__(self):
@@ -66,6 +61,5 @@ class KeypadGRU(nn.Module):
         return self.output(context)
 
 
-def make_keypad_svm(*, C=10, gamma="scale", feature_count=973):
-    blocks = (651,) if feature_count == 651 else HARMONIC_BLOCKS
-    return make_pipeline(BlockScaler(blocks), SVC(C=C, kernel="rbf", gamma=gamma, cache_size=512))
+def make_keypad_svm(*, C=10, gamma="scale"):
+    return make_pipeline(StandardScaler(), SVC(C=C, kernel="rbf", gamma=gamma, cache_size=512))

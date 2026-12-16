@@ -1,4 +1,4 @@
-"""Read keypad recordings and turn each press into a mel-spectrogram."""
+"""Read keypad recordings, detect presses, and extract audio clips."""
 
 import csv
 import math
@@ -6,14 +6,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-import torch
 from scipy.signal import find_peaks, resample_poly
-
-if __package__:
-    from .mel_spectrogram import make_mel_spectrogram
-else:
-    from mel_spectrogram import make_mel_spectrogram
-
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "scripts" / "data"
 SAMPLE_RATE = 48000
@@ -124,14 +117,3 @@ def make_clip(audio, press_time):
         clip[destination_start:destination_end] = audio[source_start:source_end]
 
     return clip
-
-
-def recording_spectrograms(audio_path):
-    audio = read_audio(audio_path)
-    press_times = detect_presses(audio)
-    images = [make_mel_spectrogram(make_clip(audio, time)) for time in press_times]
-    return torch.stack(images), press_times
-
-
-def process_recording(row):
-    return recording_spectrograms(DATA_DIR / row["audio_path"])

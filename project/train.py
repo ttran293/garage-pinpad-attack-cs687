@@ -17,11 +17,11 @@ import torchaudio
 
 if __package__:
     from .audio import DATA_DIR, read_manifest, read_audio, detect_presses, make_clip
-    from .enhanced_features import HARMONIC_FEATURE_SET, recording_features
+    from .enhanced_features import recording_features
     from .model import KeypadCNN, KeypadCoAtNet, KeypadGRU, make_keypad_svm
 else:
     from audio import DATA_DIR, read_manifest, read_audio, detect_presses, make_clip
-    from enhanced_features import HARMONIC_FEATURE_SET, recording_features
+    from enhanced_features import recording_features
     from model import KeypadCNN, KeypadCoAtNet, KeypadGRU, make_keypad_svm
 
 
@@ -45,7 +45,7 @@ def prepare_recordings(rows, data_dir=DATA_DIR):
         path = Path(data_dir) / row['audio_path']
         audio = read_audio(path)
         waves.append(np.stack([make_clip(audio, t) for t in detect_presses(audio)]))
-        features.append(recording_features(path, harmonics=True))
+        features.append(recording_features(path))
         labels.append(list(map(int, row['pin'])))
     return {'ids': [row['trial_id'] for row in rows],
             'waves': np.asarray(waves, dtype=np.float32),
@@ -66,7 +66,7 @@ def log_mel(waves, mel):
 def prepare_inputs(data, model_name, device, mel=None, normalization=None):
     labels = torch.tensor(data['labels'], device=device)
     if model_name == 'gru':
-        raw = torch.tensor(data['features'][:, :, :651], device=device)
+        raw = torch.tensor(data['features'], device=device)
         if normalization is None:
             mean = raw.mean((0, 1), keepdim=True)
             std = raw.std((0, 1), correction=0, keepdim=True).clamp_min(.1)
@@ -82,32 +82,9 @@ def prepare_inputs(data, model_name, device, mel=None, normalization=None):
         else:
             mean, std = [normalization[k].to(device) for k in ('mean', 'std')]
         inputs = (inputs - mean) / std
-        if model_name == 'coatnet':
-            inputs = F.interpolate(inputs, (64, 64), mode='bilinear', align_corners=False)
         inputs = inputs.contiguous(memory_format=torch.channels_last)
         labels = labels.ravel()
     return inputs, labels, {'mean': mean, 'std': std}, raw
-
-
-def augment_coatnet(waves, normalization, mel, generator, *, shift_fraction=.4,
-                    masks_per_axis=2, mask_width=(0, 6)):
-    length = waves.shape[1]
-    shifts = torch.randint(-int(shift_fraction * length), int(shift_fraction * length) + 1,
-                           (len(waves), 1), device=waves.device, generator=generator)
-    indices = (torch.arange(length, device=waves.device)[None] - shifts) % length
-    images = log_mel(waves.gather(1, indices), mel)
-    images = (images - normalization['mean']) / normalization['std']
-    images = F.interpolate(images, (64, 64), mode='bilinear', align_corners=False)
-    for axis in (2, 3):
-        shape = (1, 1, 64, 1) if axis == 2 else (1, 1, 1, 64)
-        bins = torch.arange(64, device=waves.device).view(shape)
-        for _ in range(masks_per_axis):
-            width = torch.randint(mask_width[0], mask_width[1] + 1, (len(images), 1, 1, 1),
-                                  device=waves.device, generator=generator)
-            start = (torch.rand(len(images), 1, 1, 1, device=waves.device,
-                                generator=generator) * (65 - width)).long()
-            images = images.masked_fill((bins >= start) & (bins < start + width), 0)
-    return images.contiguous(memory_format=torch.channels_last)
 
 
 def score_predictions(labels, predictions, loss=None):
@@ -157,13 +134,11 @@ def save_predictions(path, data, predictions, scores, score_kind):
 
 
 def train_model(fitting, validation, model_name, output_dir, *, epochs=30,
-                learning_rate=None, seed=687, augmentation=True, settings=None,
-                augmentation_settings=None):
+                learning_rate=None, seed=687, settings=None):
     settings = settings or {}
     schedule = settings.get('lr_schedule', 'linear' if model_name == 'coatnet' else 'constant')
     if schedule not in ('constant', 'linear'):
         raise ValueError(f'Unknown LR schedule: {schedule}')
-    augmentation_settings = augmentation_settings or {}
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     random.seed(seed)
@@ -176,11 +151,11 @@ def train_model(fitting, validation, model_name, output_dir, *, epochs=30,
     device = torch.device('cuda')
     coatnet = model_name == 'coatnet'
     mel = make_mel_transform(device) if model_name != 'gru' else None
-    inputs, labels, normalization, waves = prepare_inputs(fitting, model_name, device, mel)
+    inputs, labels, normalization, _ = prepare_inputs(fitting, model_name, device, mel)
     if validation is not None:
         val_inputs, val_labels, _, _ = prepare_inputs(validation, model_name, device, mel, normalization)
     model = {'cnn': KeypadCNN, 'coatnet': KeypadCoAtNet,
-             'gru': lambda: KeypadGRU(651, dropout=settings.get('dropout', .2))}[model_name]().to(device)
+             'gru': lambda: KeypadGRU(inputs.shape[-1], dropout=settings.get('dropout', .2))}[model_name]().to(device)
     if model_name != 'gru':
         model = model.to(memory_format=torch.channels_last)
     rate = learning_rate if learning_rate is not None else (.0005 if coatnet else .001)
@@ -193,13 +168,10 @@ def train_model(fitting, validation, model_name, output_dir, *, epochs=30,
         total_iters=epochs) if schedule == 'linear' else None)
     scaler = torch.amp.GradScaler('cuda', enabled=coatnet)
     order_rng = torch.Generator(device=device).manual_seed(seed + 10000)
-    augmentation_rng = torch.Generator(device=device).manual_seed(seed + 20000)
     batch_size = settings.get('batch_size', 32 if coatnet else 16)
     config = {key: value for key, value in settings.items() if key not in ('learning_rates', 'epochs')}
     config.update(model=model_name, epochs=epochs, learning_rate=rate, seed=seed,
-                  batch_size=batch_size, augmentation=coatnet and augmentation)
-    if coatnet:
-        config['augmentation_settings'] = augmentation_settings
+                  batch_size=batch_size, augmentation=False)
     write_json(output_dir / 'config.json', config)
     history, epoch_log = [], []
     started = time.perf_counter()
@@ -210,9 +182,7 @@ def train_model(fitting, validation, model_name, output_dir, *, epochs=30,
         total_loss = torch.zeros((), device=device)
         for indices in order.split(batch_size):
             optimizer.zero_grad(set_to_none=True)
-            batch = (augment_coatnet(waves[indices], normalization, mel, augmentation_rng,
-                                    **augmentation_settings)
-                     if coatnet and augmentation else inputs[indices])
+            batch = inputs[indices]
             with torch.autocast('cuda', dtype=torch.float16, enabled=coatnet):
                 logits = model(batch).reshape(-1, 10)
                 loss = F.cross_entropy(logits, labels[indices].ravel())
@@ -253,20 +223,21 @@ def train_model(fitting, validation, model_name, output_dir, *, epochs=30,
                   'train_ids': fitting['ids'],
                   'validation_ids': validation['ids'] if validation is not None else [],
                   'seed': seed, 'epochs': epochs}
-    checkpoint.update({'features': 651} if model_name == 'gru' else {'spectrogram_type': 'mel'})
+    checkpoint.update({'features': inputs.shape[-1]} if model_name == 'gru' else {'spectrogram_type': 'mel'})
     torch.save(checkpoint, output_dir / 'model.pt')
     write_json(output_dir / 'metrics.json', result)
     return model, normalization, result
 
 
 def train_svm(fitting, validation, output_dir, *, C=10, gamma_multiplier=1,
-              feature_count=973, kernel='rbf'):
+              kernel='rbf'):
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     started = time.perf_counter()
-    model = make_keypad_svm(C=C, feature_count=feature_count)
-    features = fitting['features'][:, :, :feature_count].reshape(-1, feature_count)
-    scaled = model.named_steps['blockscaler'].fit_transform(features)
+    feature_count = fitting['features'].shape[-1]
+    model = make_keypad_svm(C=C)
+    features = fitting['features'].reshape(-1, feature_count)
+    scaled = model.named_steps['standardscaler'].fit_transform(features)
     gamma = gamma_multiplier / (feature_count * float(scaled.var()))
     model.named_steps['svc'].set_params(gamma=gamma, kernel=kernel).fit(scaled, fitting['labels'].ravel())
     config = {'model': 'svm', 'C': C, 'gamma_multiplier': gamma_multiplier,
@@ -276,13 +247,13 @@ def train_svm(fitting, validation, output_dir, *, C=10, gamma_multiplier=1,
     for name, data in [('train', fitting), ('validation', validation)]:
         if data is None:
             continue
-        features = data['features'][:, :, :feature_count].reshape(-1, feature_count)
+        features = data['features'].reshape(-1, feature_count)
         predictions = model.predict(features).reshape(-1, 4)
         scores = model.decision_function(features).reshape(-1, 4, 10)
         result[name] = score_predictions(data['labels'], predictions)
         save_predictions(output_dir / (name + '_predictions'), data, predictions,
                          scores, 'uncalibrated_ovr_decision')
-    feature_set = HARMONIC_FEATURE_SET if feature_count == 973 else 'acoustic_summary'
+    feature_set = 'acoustic_summary'
     joblib.dump({'classifier': model, 'feature_set': feature_set, 'feature_count': feature_count,
                  'train_ids': fitting['ids'],
                  'validation_ids': validation['ids'] if validation is not None else []},
@@ -300,10 +271,8 @@ def main():
     parser.add_argument('--epochs', type=int, default=30)
     parser.add_argument('--learning-rate', type=float)
     parser.add_argument('--seed', type=int, default=687)
-    parser.add_argument('--no-augmentation', action='store_true')
     parser.add_argument('--C', type=float, default=10)
     parser.add_argument('--gamma-multiplier', type=float, default=1)
-    parser.add_argument('--feature-count', type=int, choices=[651, 973], default=973)
     parser.add_argument('--split', type=Path)
     parser.add_argument('--output-dir', type=Path)
     args = parser.parse_args()
@@ -324,11 +293,11 @@ def main():
     for name in (['cnn', 'coatnet'] if args.model == 'both' else [args.model]):
         if name == 'svm':
             _, result = train_svm(fitting, validation, output / name, C=args.C,
-                                  gamma_multiplier=args.gamma_multiplier, feature_count=args.feature_count)
+                                  gamma_multiplier=args.gamma_multiplier)
         else:
             _, _, result = train_model(fitting, validation, name, output / name,
                                       epochs=args.epochs, learning_rate=args.learning_rate,
-                                      seed=args.seed, augmentation=not args.no_augmentation)
+                                      seed=args.seed)
         print(json.dumps(result, indent=2))
 
 
