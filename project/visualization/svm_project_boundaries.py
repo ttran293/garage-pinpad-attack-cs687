@@ -1,8 +1,4 @@
-"""Plot a shared PCA-plane slice through the study's saved ten-digit SVMs.
-
-No SVM is refitted or replaced. Off-plane PCA coordinates are held at zero.
-Projected dots retain their actual labels; their omitted coordinates can affect
-the original model's predictions, so dots need not match the background slice.
+"""SVM with PCA projection boundaries to 2D.
 """
 import json
 import sys
