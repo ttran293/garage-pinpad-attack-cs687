@@ -1,6 +1,4 @@
-# Commands
-
-Run from the repository root (`cs687-padpadtatck`).
+Note that train and test result might vary depend on seed. If you train and test, make sure to save the seed. Nonetheless, the results should affect the report.
 
 ## Install dependencies
 
